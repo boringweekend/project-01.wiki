@@ -38,7 +38,7 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 
 
 <hr data-start="1126" data-end="1129">
-## Execution Order
+<h1> Execution Order </h1>
 
 > 🅰️ **Person A → 🅱️ Person B → 🅲 Person C**
 
