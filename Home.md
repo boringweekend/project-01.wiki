@@ -31,6 +31,6 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 
 | Role | Name / Alias | Primary Focus | Deliverables |
 |------|---------------|----------------|---------------|
-| **Person A – Infrastructure & Deployment Engineer** | _TBD_ | Set up AWS EC2, install Ollama, configure network and deployment environment. | Running EC2 instance with Ollama and accessible ports. |
-| **Person B – Backend & LLM Integration Engineer** | _TBD_ | Build FastAPI + LangChain backend, connect to Ollama, and manage vector database (Chroma). | Functional `/chat` API with RAG pipeline integrated. |
-| **Person C – Frontend & Knowledge Curator** | _TBD_ | Develop Streamlit chat interface and prepare legal documents for embeddings. | Chat UI connected to backend and embedded legal corpus. |
+| Infrastructure & Deployment Engineer** | Zamir | Set up AWS EC2, install Ollama, configure network and deployment environment. | Running EC2 instance with Ollama and accessible ports. |
+| Backend & LLM Integration Engineer** | Izzlan | Build FastAPI + LangChain backend, connect to Ollama, and manage vector database (Chroma). | Functional `/chat` API with RAG pipeline integrated. |
+| Data  & Frontend ** | Raziq | Develop Streamlit chat interface and prepare legal documents for embeddings. | Chat UI connected to backend and embedded legal corpus. |
