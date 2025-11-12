@@ -35,3 +35,20 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 | Infrastructure & Deployment Engineer | Zamir | Set up AWS EC2, install Ollama, configure network and deployment environment. | Running EC2 instance with Ollama and accessible ports. |
 | Backend & LLM Integration Engineer| Izzlan | Build FastAPI + LangChain backend, connect to Ollama, and manage vector database (Chroma). | Functional `/chat` API with RAG pipeline integrated. |
 | Data  & Frontend | Raziq | Develop Streamlit chat interface and prepare legal documents for embeddings. | Chat UI connected to backend and embedded legal data. |
+
+<html>
+<body>
+<!--StartFragment--><h2 data-start="1783" data-end="1804">Execution Order</h2>
+<blockquote data-start="1806" data-end="1853">
+<p data-start="1808" data-end="1853">🅰️ <strong data-start="1812" data-end="1853">Person A → 🅱️ Person B → 🅲 Person C</strong></p>
+</blockquote>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Step | Owner | Dependency | Description
+-- | -- | -- | --
+1️⃣ | Person A | — | Set up AWS EC2, Ollama, networking, and base environment
+2️⃣ | Person B | A | Build backend API with FastAPI, LangChain, Chroma, and connect to Ollama
+3️⃣ | Person C | B | Build Streamlit UI, prepare legal data, test chatbot and refine prompts
+
+</div></div><!--EndFragment-->
+</body>
+</html>
