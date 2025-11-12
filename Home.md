@@ -1,7 +1,8 @@
 <html>
 <body>
 <!--StartFragment--><h1 data-start="305" data-end="370">🧩 Team Delegation Plan for the Law Firm Chatbot (Internal LLM)</h1>
-<p data-start="372" data-end="576">Project Owner: Izzlan This document describes the team roles, responsibilities, and development workflow for the internal <strong data-start="472" data-end="497">Legal Chatbot Project</strong> built using <strong data-start="510" data-end="554">Ollama + LangChain + FastAPI + Streamlit</strong> on <strong data-start="558" data-end="575">AWS Free Tier</strong>.</p>
+<p data-start="372" data-end="576">Project Owner: Izzlan 
+This document describes the team roles, responsibilities, and development workflow for the internal <strong data-start="472" data-end="497">Legal Chatbot Project</strong> built using <strong data-start="510" data-end="554">Ollama + LangChain + FastAPI + Streamlit</strong> on <strong data-start="558" data-end="575">AWS Free Tier</strong>.</p>
 <hr data-start="578" data-end="581">
 <h2 data-start="583" data-end="606">🏗️ Project Overview</h2>
 <p data-start="608" data-end="835">The chatbot helps the law firm’s staff and lawyers interact with internal documents (contracts, legal acts, case summaries) via natural language.<br data-start="753" data-end="756">
