@@ -36,7 +36,7 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 | Backend & LLM Integration Engineer| Izzlan | Build FastAPI + LangChain backend, connect to Ollama, and manage vector database (Chroma). | Functional `/chat` API with RAG pipeline integrated. |
 | Data  & Frontend | Raziq | Develop Streamlit chat interface and prepare legal documents for embeddings. | Chat UI connected to backend and embedded legal data. |
 
-## 🪜 Execution Order
+## Execution Order
 
 > 🅰️ **Person A → 🅱️ Person B → 🅲 Person C**
 
