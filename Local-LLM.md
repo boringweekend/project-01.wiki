@@ -42,6 +42,6 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 
 | Step | Owner | Dependency | Description |
 |------|--------|-------------|--------------|
-| 1️⃣ | **Person A** | — | Set up AWS EC2, Ollama, networking, and base environment. |
-| 2️⃣ | **Person B** | A | Build backend API with FastAPI, LangChain, Chroma, and connect to Ollama. |
-| 3️⃣ | **Person C** | B | Build Streamlit UI, prepare legal data, test chatbot, and refine prompts. |
+| 1️⃣ | Zamir | — | Set up AWS EC2, Ollama, networking, and base environment. |
+| 2️⃣ | Izzlan | Zamir | Build backend API with FastAPI, LangChain, Chroma, and connect to Ollama. |
+| 3️⃣ | Raziq | Izzlan | Build Streamlit UI, prepare legal data, test chatbot, and refine prompts. |
