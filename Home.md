@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h1 data-start="305" data-end="370">Project Owner: Izzlan</h1>
+<!--StartFragment--><h1 data-start="305" data-end="370">Project Manager: Izzlan</h1>
 <!--StartFragment--><h1 data-start="305" data-end="370">🧩 Team Delegation Plan for the Law Firm Chatbot (Internal LLM)</h1>
 <p data-start="372" data-end="576">This document describes the team roles, responsibilities, and development workflow for the internal <strong data-start="472" data-end="497">Legal Chatbot Project</strong> built using <strong data-start="510" data-end="554">Ollama + LangChain + FastAPI + Streamlit</strong> on <strong data-start="558" data-end="575">AWS Free Tier</strong>.</p>
 <hr data-start="578" data-end="581">
