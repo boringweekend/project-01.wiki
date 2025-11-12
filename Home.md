@@ -25,10 +25,9 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 </li>
 </ul>
 <hr data-start="1126" data-end="1129">
-<h2 data-start="1131" data-end="1166">👥 Team Roles &amp; Responsibilities</h2>
 <html>
 <body>
-<!--StartFragment--><h2 data-start="430" data-end="465">👥 Team Roles &amp; Responsibilities</h2>
+<!--StartFragment--><h2 data-start="332" data-end="367">👥 Team Roles &amp; Responsibilities</h2>
 <div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
 Role | Name / Alias | Primary Focus | Deliverables
 -- | -- | -- | --
