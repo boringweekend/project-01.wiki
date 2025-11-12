@@ -37,7 +37,7 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 | Data  & Frontend | Raziq | Develop Streamlit chat interface and prepare legal documents for embeddings. | Chat UI connected to backend and embedded legal data. |
 
 
-
+<hr data-start="1126" data-end="1129">
 ## Execution Order
 
 > 🅰️ **Person A → 🅱️ Person B → 🅲 Person C**
