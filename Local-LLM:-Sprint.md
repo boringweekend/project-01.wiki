@@ -17,13 +17,13 @@ This plan outlines the 6-week development schedule, covering setup, core RAG imp
 
 ## 🚀 Sprint Breakdown
 
-### 🎯 Sprint 0 — Day 0 (Kickoff, 1 Day)
+### 🎯 Sprint 0 — Day 0 (Completed ✅ , Stuck ‼️ )
 
 | Goal/Completed | Task Ownership | Tasks |
 | :--- | :--- | :--- |
 | **Align scope, roles, and initial repo/CI.** ✅| Person A | Create **GitHub repo + wiki**. |
 |✅ | Shared | Create **project board** (Backlog, Ready, In Progress, Review, Done). |
-|Currently stuck here | Shared | Decide **tech stack and versions** (FastAPI, Python, Postgres, pgvector, OpenSearch, LangChain/LangGraph, Docker, Kubernetes, Helm). |
+| ‼️ | Shared | Decide **tech stack and versions** (FastAPI, Python, Postgres, pgvector, OpenSearch, LangChain/LangGraph, Docker, Kubernetes, Helm). |
 | | Shared | Create **branch naming & PR policy** (see PR checklist below). |
 | **Deliverable:** Repo scaffold, board, roles assigned. | | |
 
