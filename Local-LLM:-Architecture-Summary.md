@@ -1,3 +1,4 @@
+
 # 🏛️ Architecture Summary: Legal Multi-Agent System
 
 This summarizes the functional components and their relationship within the open-source legal multi-agent architecture.
