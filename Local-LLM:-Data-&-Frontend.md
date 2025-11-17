@@ -51,3 +51,34 @@ These frameworks are commonly used for building modern, performant, and scalable
 ## ☁️ Deployment Option
 
 * **Use Nginx Ingress Controller in AKS for routing:** For deploying the front-end application (and routing traffic to the API/Orchestration layer) within **AKS (Azure Kubernetes Service)**, the **Nginx Ingress Controller** is the recommended open-source tool. It handles external access to the services in the cluster, providing load balancing, SSL termination, and name-based virtual hosting.
+
+---
+
+# ☁️ Azure Blob Storage (PAID)
+
+This service is recommended as the **single managed cloud service** to utilize within an otherwise open-source stack.
+
+---
+
+## 🎯 Why Use Azure Blob Storage?
+
+Azure Blob Storage is Microsoft's object storage solution for the cloud. It is highly optimized for storing massive amounts of unstructured data.
+
+* **Highly Durable:** Offers industry-leading data durability (e.g., 99.999999999% durability).
+* **Cost-Effective (Cheap):** Provides low-cost options, especially when using Cool or Archive tiers for less-frequently accessed data.
+* **Perfect for Storing Unstructured Data:** It is the ideal, secure repository for all core document types in a legal setting.
+* **Integrates Easily:** Access and management are straightforward via the **SDK** and can be implemented directly inside any container (pod) running in AKS.
+
+---
+
+## 📁 Recommended Data Storage
+
+Use Blob Storage as the central, durable repository for all raw and processed unstructured legal data:
+
+* **Contracts**
+* **Case PDFs**
+* **Court Submissions**
+* **Evidence**
+* **Audio Files**
+* **Images**
+* **Attachments**
