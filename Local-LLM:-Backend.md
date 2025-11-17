@@ -147,4 +147,53 @@ LangChain provides a popular set of tools for connecting LLMs to external data a
 
 ## 🥉 LlamaIndex
 
-LlamaIndex focuses on connecting custom data sources to Large Language Models (
+LlamaIndex focuses on connecting custom data sources to Large Language Models (LLMs).
+
+* **Key Strengths:**
+    * Great for **document indexing** and structuring data for LLMs.
+    * Works well with processing large, complex **legal PDFs**.
+    * Features **agent routing** capabilities to direct queries to the correct index or tool.
+
+# 🎭 Orchestration Layer (Equivalent to “Orchestrator Agent”)
+
+This layer consists of open-source frameworks used to manage complex, multi-step AI workflows, route user queries, and coordinate specialist agents.
+
+---
+
+## 1. LangGraph (American)
+
+* **Description:** Built on top of LangChain, this framework is specifically designed to handle **stateful, multi-agent systems** by modeling steps as nodes in a graph.
+* **Key Support:**
+    * **Agent routing**
+    * **Memory** management
+    * **Tools** integration
+    * Defining complex, **multi-step workflows**
+
+---
+
+## 2. Haystack Pipelines
+
+* **Description:** Haystack's core architecture allows for the chaining of components (like retrievers, rankers, and LLMs) into end-to-end pipelines.
+* **Key Function:** Enables you to **route user queries to specialist agents** or specific sub-pipelines based on the query's intent.
+
+---
+
+## 3. Dify (Excellent Low-Code)
+
+* **Description:** An **open-source AI agent platform** that provides a user-friendly, low-code interface.
+* **Key Features:**
+    * Provides a **UI + connectors + workflows** for rapid development.
+    * Can run natively inside **AKS (Azure Kubernetes Service)**.
+    * Allows you to **deploy your own LLM** (Open-Source or proprietary).
+    * Can create **multiple agents + tool routing** from a central platform.
+
+---
+
+## 4. FlowiseAI
+
+* **Description:** A **drag-and-drop agent builder** and visual tool for creating custom LLM flows and agents.
+* **Key Function:** Simplifies the construction of various specialized agents, including:
+    * **Orchestrator agent** (to route and manage others)
+    * **Contracts agent**
+    * **Billing agent**
+    * **Case management agent**
