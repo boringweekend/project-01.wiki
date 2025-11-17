@@ -141,7 +141,7 @@ Response 200
   "sources": [{"type":"doc","id":"uuid","score":0.92}],
   "debug": { "elapsed_ms": 120 }
 }
-```json
+```
 
 ## ✅ Acceptance Criteria (Example)
 
