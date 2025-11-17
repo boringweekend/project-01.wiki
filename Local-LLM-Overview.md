@@ -47,3 +47,57 @@ It runs locally or on AWS EC2 with full data privacy and no external API calls.<
 | 1️⃣ | Zamir | — | Set up AWS EC2, Ollama, networking, and base environment. |
 | 2️⃣ | Izzlan | Zamir | Build backend API with FastAPI, LangChain, Chroma, and connect to Ollama. |
 | 3️⃣ | Raziq | Izzlan | Build Streamlit UI, prepare legal data, test chatbot, and refine prompts. |
+
+
+---
+# Delegation for a 3-Person Team
+
+Below is a recommended division of responsibilities for a three-member team, including areas of overlap and coordination.
+
+---
+
+## Person A — Orchestrator / Agent Coordination
+- Develop the orchestrator agent (using LangGraph or similar frameworks).
+- Define routing logic for determining which agent handles each query type or domain.
+- Implement high-level controller logic and glue code.
+- Maintain the GitHub repository for the orchestrator component.
+
+---
+
+## Person B — Microservices (Tools Layer)
+- Build microservices such as OCR, billing, contract analysis, and other domain-specific tools.
+- Implement APIs for each service using FastAPI or similar frameworks.
+- Handle containerisation and deployment of all microservices.
+- Maintain the GitHub repositories for the tools and services layer.
+
+---
+
+## Person C — Data Layer & Integration
+- Design and implement the PostgreSQL database schema.
+- Configure and manage the OpenSearch cluster and indexing workflow.
+- Handle vector embeddings storage with pgvector and related retrieval operations.
+- Integrate Azure Blob Storage or another object store for unstructured documents.
+- Maintain the GitHub repository for the data and storage components.
+
+---
+
+## 🔄 Shared / Overlapping Tasks
+
+### Person A — Shared Responsibilities
+- Define the communication protocol between the orchestrator and agents.
+- Work with Person B on defining the microservice API structures.
+- Collaborate with Person C to enable efficient data querying from the orchestrator.
+- Contribute to the design of the RAG (Retrieval-Augmented Generation) pipeline.
+
+### Person B — Shared Responsibilities
+- Collaborate with Person A to finalize API contracts and service interaction logic.
+- Work with Person C to define data requirements for microservices.
+- Define service-level contracts, including data format, latency expectations, and throughput.
+- Participate in the overall RAG pipeline design.
+
+### Person C — Shared Responsibilities
+- Coordinate with Person A to ensure smooth data access from the orchestrator.
+- Collaborate with Person B to define schemas and data needs for microservices.
+- Contribute to the design and optimisation of the RAG pipeline for contract analysis and knowledge retrieval.
+
+
