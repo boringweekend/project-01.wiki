@@ -78,3 +78,40 @@
 * **Legal NLP Focus:**
     * **NER (Named Entity Recognition):** Identifying and classifying entities like **parties**, **dates**, **obligations**, and other key legal terms.
     * **Custom Models:** The platform supports loading and using specialized, custom-trained models for highly accurate legal-specific text analysis.
+
+# 🤖 AI / LLM Layer (Open-Source Models)
+
+This section outlines open-source alternatives to managed services like **Azure OpenAI**, focusing on models that can be self-hosted for legal and document processing workflows.
+
+---
+
+## 🥇 Option 1 (Recommended): Llama 3.1 (8B / 70B Quantized)
+
+* **Description:** The latest generation of the Llama family, offering strong performance across various tasks.
+* **Deployment Tools:** Use with **Ollama**, **vLLM**, or **LM Studio** for easy setup and optimized inference.
+* **Hardware Flexibility:** Can run inference efficiently on a **GPU node** for speed, or even on a **CPU** when utilizing **quantization** (reducing the model size and computational demands).
+
+---
+
+## 🥈 Option 2: Mistral 7B
+
+* **Key Strengths:** Highly regarded for being **fast** and possessing **good reasoning capabilities** relative to its size.
+* **Ideal For:** Works very well for **RAG (Retrieval-Augmented Generation)** workflows where quick, context-aware responses are needed.
+
+---
+
+## 🥉 Option 3: Mixtral 8x7B
+
+* **Architecture:** A **Sparse Mixture of Experts (SMoE)** model, meaning it dynamically utilizes only the necessary parts of the model for a given prompt.
+* **Reputation:** Widely considered the **best open-source general-purpose model** available, offering near-SOTA performance.
+
+---
+
+## ⚖️ Option 4: Legal-Specific Models
+
+For maximum performance on specialized legal tasks, consider fine-tuning or using dedicated adapters.
+
+* **Fine-Tuning / LoRA Adapters:** You can take a base model (like Llama or Mistral) and adapt it to the legal domain using **LoRA (Low-Rank Adaptation)** for efficient training.
+    * **Llama 3 Legal-LoRA**
+    * **Mistral Legal-LoRA**
+* **Datasets:** **CourtListener datasets** are a valuable resource for training or evaluating legal-specific models.
