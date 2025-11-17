@@ -1,33 +1,34 @@
-🔍 Vector Search / Document Search (Open Source Alternatives)
-Option 1 (Recommended): OpenSearch
-Open-source fork of Elasticsearch
+# 🔍 Vector Search / Document Search (Open Source Alternatives)
 
-Has built-in vector search
+---
 
-Great for legal documents and semantic search
+## 🥇 Option 1 (Recommended): OpenSearch
 
-Integrates well with Elasticsearch API
+* **Description:** Open-source fork of Elasticsearch.
+* **Key Features:**
+    * Has **built-in vector search**.
+    * Great for **legal documents** and semantic search.
+    * Integrates well with **Elasticsearch API**.
+* **Use Cases:**
+    * Case document search
+    * Contract retrieval
+    * Legal precedents search
+    * OCR text indexing
 
-Use for:
+---
 
-Case document search
+## 🥈 Option 2: Meilisearch
 
-Contract retrieval
+* **Description:** Faster and lightweight search engine.
+* **Key Features:**
+    * Simple but powerful.
+    * **No vector search** unless external plugins are used.
 
-Legal precedents search
+---
 
-OCR text indexing
+## 🥉 Option 3: Milvus
 
-Option 2: Meilisearch
-Faster & lightweight
-
-Simple but powerful
-
-No vector search unless plugins are used
-
-Option 3: Milvus
-Pure vector database
-
-Excellent for embeddings from LLMs
-
-Great for semantic legal research
+* **Description:** A pure vector database.
+* **Key Features:**
+    * Excellent for embeddings from **LLMs (Large Language Models)**.
+    * Great for **semantic legal research**.
