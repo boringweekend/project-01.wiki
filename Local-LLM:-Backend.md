@@ -115,3 +115,36 @@ For maximum performance on specialized legal tasks, consider fine-tuning or usin
     * **Llama 3 Legal-LoRA**
     * **Mistral Legal-LoRA**
 * **Datasets:** **CourtListener datasets** are a valuable resource for training or evaluating legal-specific models.
+
+# ⚙️ RAG (Retrieval-Augmented Generation) Layer
+
+This section details the open-source frameworks used for building, managing, and orchestrating sophisticated RAG pipelines.
+
+---
+
+## 🥇 Haystack 2 (deepset)
+
+Haystack is a comprehensive, production-ready framework for building end-to-end LLM applications.
+
+* **Best Open-Source Framework for:**
+    * **Multi-agent orchestration**
+    * Building complex **RAG pipelines**
+    * Managing **indexing + retrieval** processes
+    * Acting as an **API gateway for LLM tools**
+
+---
+
+## 🥈 LangChain (Still Popular)
+
+LangChain provides a popular set of tools for connecting LLMs to external data and computation.
+
+* **Key Use Cases:**
+    * Building simple **agents**, **tools**, and **function-calling** capabilities.
+    * Creating an **orchestrator agent** to manage workflows.
+    * Developing **specialist legal agents** (e.g., contract summarization, clause extraction).
+
+---
+
+## 🥉 LlamaIndex
+
+LlamaIndex focuses on connecting custom data sources to Large Language Models (
