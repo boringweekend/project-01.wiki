@@ -134,7 +134,7 @@ Make every agent service follow this minimal contract to simplify orchestration.
 }
 
 
-```json
+Response 200
 {
   "answer": "string",
   "extracted_data": { /* optional structured outputs */ },
