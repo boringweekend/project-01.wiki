@@ -141,3 +141,34 @@ Response 200
   "sources": [{"type":"doc","id":"uuid","score":0.92}],
   "debug": { "elapsed_ms": 120 }
 }
+
+## ✅ Acceptance Criteria (Example)
+
+* All core services run successfully using **`docker-compose` locally** and via **k8s manifests** in the deployed environment.
+* The Orchestrator can handle **5 concurrent requests** with no errors in the test harness.
+* Documents ingested must produce embeddings and be retrievable with **RAG**, showing correct and verifiable source links.
+* **CI runs on PRs**, with unit tests maintaining **$\ge 80\%$ coverage** for critical business logic.
+* **Basic authentication** is enforced between services, and **HTTPS** is implemented in the deployed environment.
+
+---
+
+## 🚨 Risks & Mitigations
+
+| Risk | Mitigation Strategy |
+| :--- | :--- |
+| **Model costs / local models** | Use **open models** that run locally (quantized LLMs) or **mock responses** in dev/test environments. |
+| **Integration complexity** | Define interfaces early (API contracts) and conduct **short E2E sprints** (e.g., Sprint 1). |
+| **Data privacy** | Ensure **PII handling rules** are followed; implement **encryption at rest**; use **private storage** (Azure Blob). |
+| **Performance of RAG** | Focus on optimizing **chunking strategy**, implementing **caching**, and tuning **vector search** parameters. |
+
+---
+
+## 🚀 Final Checklist (First 2 Weeks Immediate)
+
+This list represents the high-priority, foundational tasks that must be completed by the end of Sprint 1.
+
+* Create repo & project board.
+* Agree stack & versions.
+* Scaffold orchestrator, one microservice, and Postgres.
+* Prove **E2E on local machine**.
+* Merge initial PRs and create a development branch for integration.
