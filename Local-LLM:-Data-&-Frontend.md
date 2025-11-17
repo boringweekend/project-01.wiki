@@ -28,3 +28,26 @@ PostgreSQL is highly suitable for managing structured, mission-critical business
 * **Extension:** Add the **`pgvector`** extension.
 * **Function:** `pgvector` turns PostgreSQL into a **vector database** by allowing you to store, index, and query high-dimensional vectors (or **embeddings**) alongside your existing relational data.
 * **RAG (Retrieval-Augmented Generation):** This is essential for RAG workflows, enabling **semantic search**. You can convert text chunks from your documents into vectors, store them, and then quickly find the most **semantically similar** document chunks to a user's query, providing context to an LLM for informed response generation.
+
+---
+
+# 💻 Front-End UI (Open Source Options)
+
+This section lists popular open-source frameworks for building the user interface of the legal application.
+
+---
+
+## Primary Frameworks
+
+These frameworks are commonly used for building modern, performant, and scalable web applications.
+
+* **Next.js:** A **React framework** that enables server-side rendering (SSR) and static site generation (SSG). Excellent for complex, SEO-sensitive applications.
+* **React:** A flexible JavaScript library for building user interfaces, focusing on component-based development.
+* **Vue.js (Vue):** A progressive framework that is often praised for its ease of use and gentle learning curve.
+* **Svelte:** A compiler that shifts work away from the browser and into a compile step, resulting in very fast, lightweight applications.
+
+---
+
+## ☁️ Deployment Option
+
+* **Use Nginx Ingress Controller in AKS for routing:** For deploying the front-end application (and routing traffic to the API/Orchestration layer) within **AKS (Azure Kubernetes Service)**, the **Nginx Ingress Controller** is the recommended open-source tool. It handles external access to the services in the cluster, providing load balancing, SSL termination, and name-based virtual hosting.
