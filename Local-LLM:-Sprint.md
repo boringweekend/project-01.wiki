@@ -132,3 +132,12 @@ Make every agent service follow this minimal contract to simplify orchestration.
   "metadata": { "client_id": "123", "case_id": "456" },
   "max_tokens": 512
 }
+
+
+```json
+{
+  "answer": "string",
+  "extracted_data": { /* optional structured outputs */ },
+  "sources": [{"type":"doc","id":"uuid","score":0.92}],
+  "debug": { "elapsed_ms": 120 }
+}
