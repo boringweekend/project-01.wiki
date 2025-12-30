@@ -134,3 +134,24 @@ flowchart TB
 * Containers may be orchestrated using Docker Compose
 * GPU access enabled using --gpus all
 * LLM API exposed on port 8000
+
+---
+## 5. Network Topology & Security
+
+The system is designed with a **private-by-default** networking model to ensure secure access and controlled exposure of services.
+
+---
+
+### 5.1 Secure Access Architecture
+
+```mermaid
+flowchart LR
+    Local[Local Machine]
+    Remote[Remote Collaborator]
+
+    Tail[Tailscale Mesh VPN]
+    API[LLM API :8000]
+
+    Local --> API
+    Remote --> Tail --> API
+```
