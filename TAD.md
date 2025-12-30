@@ -90,3 +90,16 @@ classDiagram
         GPU: NVIDIA RTX 5060 TI 16GB VRAM
         Storage: NVMe SSD
     }
+'''
+---
+### 3.2 Base Environment
+
+- Windows Subsystem for Linux (**WSL2**)
+- Ubuntu (default WSL distribution)
+- NVIDIA CUDA drivers for WSL
+- Docker Desktop with WSL2 backend
+
+GPU access is validated using:
+
+```bash
+nvidia-smi
