@@ -84,9 +84,9 @@ The platform is hosted on a single physical workstation optimized for local LLM 
 ```mermaid
 classDiagram
     class Workstation {
-        OS: Windows 11 + WSL2 (Ubuntu)
+        OS: Windows 10 + WSL2 (Ubuntu)
         CPU: Modern x86_64
-        RAM: 16–32GB
-        GPU: NVIDIA RTX 3060+
+        RAM: 16GB
+        GPU: NVIDIA RTX 5060 TI 16GB VRAM
         Storage: NVMe SSD
     }
