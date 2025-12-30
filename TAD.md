@@ -90,7 +90,7 @@ classDiagram
         GPU: NVIDIA RTX 5060 TI 16GB VRAM
         Storage: NVMe SSD
     }
-'''
+```
 ---
 ### 3.2 Base Environment
 
