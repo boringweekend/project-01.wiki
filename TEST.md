@@ -1,17 +1,34 @@
+# Technical Architecture Document (TAD)
 
-⬆️ **This exact structure is mandatory**
+**Project:** [Insert System Name]  
+**Author:** [Insert Name / Organization]  
+**Date:** 2025-12-30  
+**Version:** 1.0
 
 ---
 
-## 🔧 Minimal Working Example (Copy–Paste Test)
+## 1. Executive Summary
 
-Paste **ONLY THIS** into your wiki page to verify Mermaid is enabled:
+This document outlines the architectural integration of hardware and software components for **[System Name]**.  
+The primary objective is to establish a **robust, scalable, and secure environment** that meets **[specific business goal]**.
+
+---
+
+## 2. Software Architecture (Logical Layer)
+
+The software stack is designed using a **[Pattern: e.g., Microservices]** architecture to ensure modularity, scalability, and ease of deployment.
+
+---
+
+### 2.1 Logical Architecture Diagram
 
 ```mermaid
 flowchart LR
-    A[User]
-    B[Web UI]
-    C[API]
-    D[(Database)]
+    User[End User]
+    UI[Presentation Layer<br/>React / Next.js]
+    API[Application Layer<br/>Python / Go Services]
+    DB[(Data Layer<br/>PostgreSQL / MongoDB)]
 
-    A --> B --> C --> D
+    User --> UI
+    UI --> API
+    API --> DB
