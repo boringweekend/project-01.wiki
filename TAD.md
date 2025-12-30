@@ -103,6 +103,7 @@ GPU access is validated using:
 
 ```bash
 nvidia-smi
+```
 
 ---
 ## 4. Container & Runtime Architecture
