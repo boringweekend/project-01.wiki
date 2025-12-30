@@ -46,3 +46,45 @@ flowchart LR
     UI --> API
     API --> VDB
     API --> GPU
+## 2.2 Technology Stack
+
+### Presentation Layer
+- **Technology:** Open WebUI / Gradio (optional)
+- **Responsibilities:**
+  - Prompt input and response visualization
+  - Basic session interaction
+  - Model testing and demo interface
+
+### Application Layer
+- **Technology:** vLLM (or equivalent LLM inference engine)
+- **Responsibilities:**
+  - Model loading and inference
+  - OpenAI-compatible API exposure (`/v1`)
+  - GPU utilization and batching
+
+### Data Layer
+- **Technology:** Optional Vector Database (e.g., Chroma, FAISS)
+- **Responsibilities:**
+  - Embedding storage
+  - Retrieval-Augmented Generation (RAG)
+  - Domain-specific context injection
+
+---
+
+## 3. Hardware & Infrastructure (Physical Layer)
+
+The platform is hosted on a single physical workstation optimized for local LLM inference.
+
+---
+
+### 3.1 Compute Resources
+
+```mermaid
+classDiagram
+    class Workstation {
+        OS: Windows 11 + WSL2 (Ubuntu)
+        CPU: Modern x86_64
+        RAM: 16–32GB
+        GPU: NVIDIA RTX 3060+
+        Storage: NVMe SSD
+    }
