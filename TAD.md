@@ -47,7 +47,7 @@ flowchart LR
     API --> VDB
     API --> GPU
 ```
-
+---
 ## 2.2 Technology Stack
 
 ### Presentation Layer
