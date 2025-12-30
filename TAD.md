@@ -130,3 +130,9 @@ flowchart TB
 
     UI --> LLM
     LLM --> VDB
+```
+Containers may be orchestrated using Docker Compose
+
+GPU access enabled using --gpus all
+
+LLM API exposed on port 8000
