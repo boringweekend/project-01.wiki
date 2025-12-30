@@ -46,7 +46,7 @@ flowchart LR
     UI --> API
     API --> VDB
     API --> GPU
-'''mermaid
+```
 
 ## 2.2 Technology Stack
 
