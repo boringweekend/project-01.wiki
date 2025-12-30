@@ -103,3 +103,29 @@ GPU access is validated using:
 
 ```bash
 nvidia-smi
+
+---
+## 4. Container & Runtime Architecture
+
+All runtime services are containerized using **Docker** to ensure portability, isolation, and reproducibility.
+
+---
+
+### 4.1 Container Architecture Diagram
+
+```mermaid
+flowchart TB
+    Docker[Docker Engine<br/>WSL2]
+
+    subgraph Containers
+        LLM[vLLM Container<br/>--gpus all]
+        UI[Web UI Container]
+        VDB[Vector DB Container]
+    end
+
+    Docker --> LLM
+    Docker --> UI
+    Docker --> VDB
+
+    UI --> LLM
+    LLM --> VDB
