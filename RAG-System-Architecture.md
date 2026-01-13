@@ -48,21 +48,34 @@ This advanced architecture offloads the OCR (Text Recognition) task to the GPU u
 
 ### Optimized Flow Diagram
 ```mermaid
-graph TD
-    subgraph "Ingestion Phase (ingest2.py)"
-        A2[PDF Documents]
-        A2 --> B2(Docling Pipeline)
-        B2 --> C2[CPU: Layout & Tables]
-        C2 --> D2(GPU: RapidOCR ONNX)
-        D2 --> E2[Document Chunks]
-        E2 --> F2(Ollama: mxbai-embed-large)
-        F2 --> G1[index.faiss: Search Engine]
-        G1 --> G2[index.pkl: Knowledge Base]
-    end
-
-    style D2 fill:#00ff00,stroke:#333,stroke-width:4px
-    style F2 fill:#00ff00,stroke:#333,stroke-width:4px
-    style C2 fill:#f9f,stroke:#333,stroke-width:2px
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}}}%%
+graph TB
+    A2[PDF Documents]
+    B2[Docling Converter<br/>CPU: Layout Analysis]
+    C2[RapidOCR Engine<br/>GPU: Text Recognition ONNX]
+    D2[Document Pages<br/>Text Extraction]
+    E2[Tokenizer<br/>multilingual-e5-large]
+    F2[Text Splitter<br/>1000 tokens, 200 overlap]
+    G2[Document Chunks]
+    H2[Ollama Embeddings<br/>GPU: mxbai-embed-large]
+    I2[FAISS Vector DB]
+    J2[index.faiss + index.pkl]
+    
+    A2 --> B2
+    B2 --> C2
+    C2 --> D2
+    D2 --> E2
+    E2 --> F2
+    F2 --> G2
+    G2 --> H2
+    H2 --> I2
+    I2 --> J2
+    
+    style B2 fill:#f9f,stroke:#333,stroke-width:2px
+    style C2 fill:#00ff00,stroke:#333,stroke-width:4px
+    style H2 fill:#00ff00,stroke:#333,stroke-width:4px
+    style E2 fill:#f9f,stroke:#333,stroke-width:2px
+    style F2 fill:#f9f,stroke:#333,stroke-width:2px
 ```
 
 ### Characteristics
