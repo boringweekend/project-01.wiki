@@ -9,6 +9,29 @@ This document compares the two ingestion pipelines developed for the legal RAG s
 This is the baseline stable architecture. It uses a hybrid approach where document conversion is handled by the CPU to ensure compatibility.
 
 ### Standard Flow Diagram
+```mermaid
+graph TD
+    subgraph "Ingestion Phase (ingest.py)"
+        A[PDF Documents] -->|Multi-threaded CPU| B(Docling Converter)
+        B -->|Text Extraction| C[Document Chunks]
+        C -->|GPU Acceleration| D(Ollama: mxbai-embed-large)
+        D -->|Vector Embeddings| E1[index.faiss: Search Engine]
+        D -->|Text & Metadata| E2[index.pkl: Knowledge Base]
+        E1 --- E2
+    end
+
+    subgraph "Retrieval & Generation (rag.py)"
+        F[User Question] -->|GPU Acceleration| G(Ollama: mxbai-embed-large)
+        G -->|Query Vector| H{Vector Search}
+        E1 -->|Similarity Match| H
+        H -->|Retrieve Text| E2
+        E2 -->|Relevant Context| I(Prompt Builder)
+        F --> I
+        I -->|Context + Question| J(Ollama: phi3 LLM)
+        J -->|GPU Accelerated| K[Final Answer]
+    end
+
+    style B fill:#f9f,stroke:#333,stroke-width:2px
     style D fill:#00ff00,stroke:#333,stroke-width:4px
     style J fill:#00ff00,stroke:#333,stroke-width:4px
 ```
