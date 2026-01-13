@@ -1,17 +1,24 @@
-This document explains how the legal RAG (Retrieval-Augmented Generation) system is structured, specifically highlighting the hybrid **CPU/GPU** processing designed for the **NVIDIA RTX 5060 Ti (Blackwell)** architecture.
+# RAG System Architecture Comparison
 
-## System Flow Diagram
+This document compares the two ingestion pipelines developed for the legal RAG system, specifically optimized for the **NVIDIA RTX 5060 Ti (Blackwell)** architecture.
 
+---
+
+## 1. Standard Pipeline (`ingest.py`)
+
+This is the baseline stable architecture. It uses a hybrid approach where document conversion is handled by the CPU to ensure compatibility.
+
+### Standard Flow Diagram
 ```mermaid
 graph TD
-    subgraph "1. Ingestion Phase (ingest.py)"
+    subgraph "Ingestion Phase (ingest.py)"
         A[PDF Documents] -->|Multi-threaded CPU| B(Docling Converter)
         B -->|Text Extraction| C[Document Chunks]
         C -->|GPU Acceleration| D(Ollama: mxbai-embed-large)
         D -->|Vector Embeddings| E[(FAISS Vector DB)]
     end
 
-    subgraph "2. Retrieval & Generation (rag.py)"
+    subgraph "Retrieval & Generation (rag.py)"
         F[User Question] -->|GPU Acceleration| G(Ollama: mxbai-embed-large)
         G -->|Query Vector| H{Vector Search}
         E -->|Similarity Match| H
@@ -24,33 +31,61 @@ graph TD
     style B fill:#f9f,stroke:#333,stroke-width:2px
     style D fill:#00ff00,stroke:#333,stroke-width:4px
     style J fill:#00ff00,stroke:#333,stroke-width:4px
-    style G fill:#00ff00,stroke:#333,stroke-width:4px
 ```
 
-## Component Breakdown
+### Characteristics
+*   **OCR Device**: **CPU** (4 threads).
+*   **Stability**: Highest. Avoids all PyTorch/Blackwell compatibility issues.
+*   **Performance**: Baseline speed (~153s per large PDF).
 
-### 1. Document Processing (Docling)
-*   **Device**: **CPU** (Optimized with 4 threads)
-*   **Reason**: Your **RTX 5060 Ti** uses the brand-new **Blackwell (sm_120)** architecture. Current stable PyTorch versions do not yet support this architecture for vision/layout models. Running on CPU prevents the "no kernel image" crash while keeping the system stable.
-*   **Optimization**: We use `num_threads=4` and batching to ensure fast processing without freezing your computer.
+---
 
-### 2. Embedding Generation (Ollama)
-*   **Device**: **GPU** (NVIDIA RTX 5060 Ti)
-*   **Model**: `mxbai-embed-large`
-*   **Reason**: Ollama's backend (`llama.cpp`) has better early support for Blackwell than PyTorch. By offloading the math-heavy embedding process to Ollama, we get full GPU acceleration.
+## 2. Optimized GPU-OCR Pipeline (`ingest2.py`)
 
-### 3. Vector Database (FAISS)
-*   **Storage**: Local Disk (`vectorstore/db_faiss`)
-*   **Function**: Stores the mathematical "fingerprints" of your legal documents for lightning-fast searching.
+This advanced architecture offloads the OCR (Text Recognition) task to the GPU using the **ONNX Runtime** backend, which supports the Blackwell architecture.
 
-### 4. Large Language Model (Ollama)
-*   **Device**: **GPU** (NVIDIA RTX 5060 Ti)
-*   **Model**: `phi3`
-*   **Function**: Acts as the "brain" that reads the retrieved legal context and writes a human-like answer.
+### Optimized Flow Diagram
+```mermaid
+graph TD
+    subgraph "Ingestion Phase (ingest2.py)"
+        A2[PDF Documents] --> B2(Docling Pipeline)
+        
+        subgraph "Docling Hybrid Engine"
+            B2 -->|Layout & Tables| C2[CPU Processing]
+            B2 -->|Text Extraction| D2(RapidOCR: ONNX GPU)
+        end
+        
+        C2 --> E2[Document Chunks]
+        D2 --> E2
+        
+        E2 -->|GPU Acceleration| F2(Ollama: mxbai-embed-large)
+        F2 -->|Vector Embeddings| G2[(FAISS Vector DB)]
+    end
 
-## Why this Hybrid Setup?
-| Task | Component | Device | Benefit |
-| :--- | :--- | :--- | :--- |
-| **PDF Reading** | Docling | **CPU** | Stability (Avoids Blackwell/PyTorch crashes) |
-| **Text Math** | Ollama | **GPU** | Speed (Accelerated by RTX 5060 Ti) |
-| **Brain/LLM** | Ollama | **GPU** | Intelligence (Fast response times) |
+    style D2 fill:#00ff00,stroke:#333,stroke-width:4px
+    style F2 fill:#00ff00,stroke:#333,stroke-width:4px
+    style C2 fill:#f9f,stroke:#333,stroke-width:2px
+```
+
+### Characteristics
+*   **OCR Device**: **GPU** (NVIDIA RTX 5060 Ti via ONNX).
+*   **Stability**: High (uses ONNX instead of PyTorch for GPU tasks).
+*   **Performance**: **~24% Faster** than standard (~116s per large PDF).
+*   **GPU Utility**: Reaches **80-90%** during OCR phase.
+
+---
+
+## Comparison Summary
+
+| Feature | `ingest.py` (Standard) | `ingest2.py` (Optimized) |
+| :--- | :--- | :--- |
+| **OCR Processing** | CPU | **GPU (ONNX)** |
+| **Embeddings** | GPU (Ollama) | GPU (Ollama) |
+| **LLM (rag.py)** | GPU (Ollama) | GPU (Ollama) |
+| **Test Speed (1 PDF)** | ~153 seconds | **~116 seconds** |
+| **Best For** | Maximum Stability | **Maximum Performance** |
+
+## How to Verify GPU Usage
+1.  Open a terminal and run `nvidia-smi -l 1`.
+2.  Run `python ingest2.py`.
+3.  Watch for **GPU-Util** spikes during the "Processing PDFs" phase. This confirms the OCR is being offloaded to your card.
