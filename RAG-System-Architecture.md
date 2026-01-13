@@ -5,8 +5,8 @@
 This document compares the two ingestion pipelines developed for the legal RAG system, specifically optimized for the **NVIDIA RTX 5060 Ti (Blackwell)** architecture.
 
 ---
-🟢 Green = GPU components (RapidOCR ONNX, Ollama Embeddings)
-`🟣 Pink = CPU components (Docling Converter, Tokenizer, Text Splitter)`
+🟢 Green = GPU components (RapidOCR ONNX, Ollama Embeddings)  
+🟣 Pink = CPU components (Docling Converter, Tokenizer, Text Splitter)
 ***
 
 
