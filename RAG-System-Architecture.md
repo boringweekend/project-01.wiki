@@ -54,17 +54,15 @@ graph TD
         A2[PDF Documents] --> B2(Docling Pipeline)
         
         subgraph "Docling Hybrid Engine"
-            B2 -->|Layout & Tables| C2[CPU Processing]
-            B2 -->|Text Extraction| D2(RapidOCR: ONNX GPU)
+            B2 --> C2[CPU: Layout & Tables]
+            C2 --> D2(GPU: RapidOCR ONNX)
         end
         
-        C2 --> E2[Document Chunks]
-        D2 --> E2
+        D2 --> E2[Document Chunks]
         
-        E2 -->|GPU Acceleration| F2(Ollama: mxbai-embed-large)
-        F2 -->|Vector Embeddings| G1[index.faiss: Search Engine]
-        F2 -->|Text & Metadata| G2[index.pkl: Knowledge Base]
-        G1 --- G2
+        E2 --> F2(Ollama: mxbai-embed-large)
+        F2 --> G1[index.faiss: Search Engine]
+        G1 --> G2[index.pkl: Knowledge Base]
     end
 
     style D2 fill:#00ff00,stroke:#333,stroke-width:4px
