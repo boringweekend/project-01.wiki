@@ -50,23 +50,28 @@ This advanced architecture offloads the OCR (Text Recognition) task to the GPU u
 ### Optimized Flow Diagram
 ```mermaid
 graph TD
-    subgraph "Ingestion Phase (ingest2.py)"
-        A2[PDF Documents] --> B2(Docling Pipeline)
-        
-        subgraph "Docling Hybrid Engine"
-            B2 --> C2[CPU: Layout & Tables]
-            C2 --> D2(GPU: RapidOCR ONNX)
-        end
-        
-        D2 --> E2[Document Chunks]
-        E2 --> F2(Ollama: mxbai-embed-large)
-        F2 --> G1[index.faiss: Search Engine]
-        G1 --> G2[index.pkl: Knowledge Base]
+    subgraph "Ingestion Phase (ingest.py)"
+        A[PDF Documents] -->|Multi-threaded CPU| B(Docling Converter)
+        B -->|Text Extraction| C[Document Chunks]
+        C -->|GPU Acceleration| D(Ollama: mxbai-embed-large)
+        D --> E1[index.faiss: Search Engine]
+        E1 --> E2[index.pkl: Knowledge Base]
     end
 
-    style D2 fill:#00ff00,stroke:#333,stroke-width:4px
-    style F2 fill:#00ff00,stroke:#333,stroke-width:4px
-    style C2 fill:#f9f,stroke:#333,stroke-width:2px
+    subgraph "Retrieval & Generation (rag.py)"
+        F[User Question] -->|GPU Acceleration| G(Ollama: mxbai-embed-large)
+        G --> H{Vector Search}
+        H --> E1
+        E1 --> E2
+        E2 --> I(Prompt Builder)
+        F --> I
+        I --> J(Ollama: phi3 LLM)
+        J --> K[Final Answer]
+    end
+
+    style B fill:#f9f,stroke:#333,stroke-width:2px
+    style D fill:#00ff00,stroke:#333,stroke-width:4px
+    style J fill:#00ff00,stroke:#333,stroke-width:4px
 ```
 
 ### Characteristics
