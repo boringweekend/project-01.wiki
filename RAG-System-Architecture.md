@@ -85,6 +85,22 @@ graph TD
 | **Test Speed (1 PDF)** | ~153 seconds | **~116 seconds** |
 | **Best For** | Maximum Stability | **Maximum Performance** |
 
+## Vector Storage Detail (FAISS)
+
+When the system saves the vector database to `vectorstore/db_faiss`, it creates two critical files that work in tandem:
+
+### 1. `index.faiss` (The Search Engine)
+*   **Role**: Binary vector index.
+*   **Content**: High-dimensional mathematical "fingerprints" (embeddings) of your document chunks.
+*   **Function**: Optimized for lightning-fast similarity searching. It identifies *which* chunks are relevant to your query but doesn't store the actual text.
+
+### 2. `index.pkl` (The Knowledge Base)
+*   **Role**: Metadata & Text storage (Python Pickle).
+*   **Content**: The actual human-readable text, filenames, and page numbers.
+*   **Function**: Acts as a lookup table. Once `index.faiss` finds the most relevant IDs, this file provides the corresponding text and source info to the LLM.
+
+---
+
 ## How to Verify GPU Usage
 1.  Open a terminal and run `nvidia-smi -l 1`.
 2.  Run `python ingest2.py`.
