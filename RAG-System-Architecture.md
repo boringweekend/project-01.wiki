@@ -59,7 +59,6 @@ graph TD
         end
         
         D2 --> E2[Document Chunks]
-        
         E2 --> F2(Ollama: mxbai-embed-large)
         F2 --> G1[index.faiss: Search Engine]
         G1 --> G2[index.pkl: Knowledge Base]
