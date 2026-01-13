@@ -1,5 +1,3 @@
-# RAG System Architecture
-
 This document explains how the legal RAG (Retrieval-Augmented Generation) system is structured, specifically highlighting the hybrid **CPU/GPU** processing designed for the **NVIDIA RTX 5060 Ti (Blackwell)** architecture.
 
 ## System Flow Diagram
