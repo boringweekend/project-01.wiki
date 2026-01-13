@@ -50,13 +50,10 @@ This advanced architecture offloads the OCR (Text Recognition) task to the GPU u
 ```mermaid
 graph TD
     subgraph "Ingestion Phase (ingest2.py)"
-        A2[PDF Documents] --> B2(Docling Pipeline)
-        
-        subgraph "Docling Hybrid Engine"
-            B2 --> C2[CPU: Layout & Tables]
-            C2 --> D2(GPU: RapidOCR ONNX)
-        end
-        
+        A2[PDF Documents]
+        A2 --> B2(Docling Pipeline)
+        B2 --> C2[CPU: Layout & Tables]
+        C2 --> D2(GPU: RapidOCR ONNX)
         D2 --> E2[Document Chunks]
         E2 --> F2(Ollama: mxbai-embed-large)
         F2 --> G1[index.faiss: Search Engine]
