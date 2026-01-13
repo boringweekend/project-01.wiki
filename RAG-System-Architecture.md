@@ -50,32 +50,56 @@ This advanced architecture offloads the OCR (Text Recognition) task to the GPU u
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}}}%%
 graph TB
-    A2[PDF Documents]
-    B2[Docling Converter<br/>CPU: Layout Analysis]
-    C2[RapidOCR Engine<br/>GPU: Text Recognition ONNX]
-    D2[Document Pages<br/>Text Extraction]
-    E2[Tokenizer<br/>multilingual-e5-large]
-    F2[Text Splitter<br/>1000 tokens, 200 overlap]
-    G2[Document Chunks]
-    H2[Ollama Embeddings<br/>GPU: mxbai-embed-large]
-    I2[FAISS Vector DB]
-    J2[index.faiss + index.pkl]
+    subgraph Ingestion["Ingestion Phase (ingest2.py)"]
+        A2[PDF Documents]
+        B2[Docling Converter<br/>CPU: Layout Analysis]
+        C2[RapidOCR Engine<br/>GPU: Text Recognition ONNX]
+        D2[Document Pages<br/>Text Extraction]
+        E2[Tokenizer<br/>multilingual-e5-large]
+        F2[Text Splitter<br/>1000 tokens, 200 overlap]
+        G2[Document Chunks]
+        H2[Ollama Embeddings<br/>GPU: mxbai-embed-large]
+        I2[FAISS Vector DB]
+        J2[index.faiss + index.pkl]
+        
+        A2 --> B2
+        B2 --> C2
+        C2 --> D2
+        D2 --> E2
+        E2 --> F2
+        F2 --> G2
+        G2 --> H2
+        H2 --> I2
+        I2 --> J2
+    end
     
-    A2 --> B2
-    B2 --> C2
-    C2 --> D2
-    D2 --> E2
-    E2 --> F2
-    F2 --> G2
-    G2 --> H2
-    H2 --> I2
-    I2 --> J2
+    subgraph Retrieval["Retrieval & Generation (rag.py)"]
+        K2[User Question]
+        L2[Ollama Embeddings<br/>GPU: mxbai-embed-large]
+        M2[Vector Search<br/>FAISS k=3]
+        N2[Retrieved Chunks]
+        O2[Prompt Builder<br/>Context + Question]
+        P2[Ollama LLM<br/>GPU: phi3]
+        Q2[Final Answer + Sources]
+        
+        K2 --> L2
+        L2 --> M2
+        M2 --> N2
+        N2 --> O2
+        K2 --> O2
+        O2 --> P2
+        P2 --> Q2
+    end
+    
+    J2 -.->|Loads| M2
     
     style B2 fill:#f9f,stroke:#333,stroke-width:2px
     style C2 fill:#00ff00,stroke:#333,stroke-width:4px
     style H2 fill:#00ff00,stroke:#333,stroke-width:4px
     style E2 fill:#f9f,stroke:#333,stroke-width:2px
     style F2 fill:#f9f,stroke:#333,stroke-width:2px
+    style L2 fill:#00ff00,stroke:#333,stroke-width:4px
+    style P2 fill:#00ff00,stroke:#333,stroke-width:4px
 ```
 
 ### Characteristics
