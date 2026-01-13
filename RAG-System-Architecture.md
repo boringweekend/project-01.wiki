@@ -16,29 +16,58 @@ This is the baseline stable architecture. It uses a hybrid approach where docume
 
 ### Standard Flow Diagram
 ```mermaid
-graph TD
-    subgraph "Ingestion Phase (ingest.py)"
-        A[PDF Documents] -->|Multi-threaded CPU| B(Docling Converter)
-        B -->|Text Extraction| C[Document Chunks]
-        C -->|GPU Acceleration| D(Ollama: mxbai-embed-large)
-        D --> E1[index.faiss: Search Engine]
-        E1 --> E2[index.pkl: Knowledge Base]
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}}}%%
+graph TB
+    subgraph Ingestion1["Ingestion Phase(ingest.py)"]
+        A1[PDF Documents]
+        B1[Docling Converter<br/>CPU: Layout Analysis<br/>4 threads]
+        C1[CPU: OCR Text Recognition<br/>4 threads]
+        D1[Document Pages<br/>Text Extraction]
+        E1[Tokenizer<br/>multilingual-e5-large]
+        F1[Text Splitter<br/>1000 tokens, 200 overlap]
+        G1[Document Chunks]
+        H1[Ollama Embeddings<br/>GPU: mxbai-embed-large]
+        I1[FAISS Vector DB]
+        J1[index.faiss + index.pkl]
+        
+        A1 --> B1
+        B1 --> C1
+        C1 --> D1
+        D1 --> E1
+        E1 --> F1
+        F1 --> G1
+        G1 --> H1
+        H1 --> I1
+        I1 --> J1
     end
-
-    subgraph "Retrieval & Generation (rag.py)"
-        F[User Question] -->|GPU Acceleration| G(Ollama: mxbai-embed-large)
-        G --> H{Vector Search}
-        H --> E1
-        E1 --> E2
-        E2 --> I(Prompt Builder)
-        F --> I
-        I --> J(Ollama: phi3 LLM)
-        J --> K[Final Answer]
+    
+    subgraph Retrieval1["Retrieval & Generation (rag.py)"]
+        K1[User Question]
+        L1[Ollama Embeddings<br/>GPU: mxbai-embed-large]
+        M1[Vector Search<br/>FAISS k=3]
+        N1[Retrieved Chunks]
+        O1[Prompt Builder<br/>Context + Question]
+        P1[Ollama LLM<br/>GPU: phi3]
+        Q1[Final Answer + Sources]
+        
+        K1 --> L1
+        L1 --> M1
+        M1 --> N1
+        N1 --> O1
+        K1 --> O1
+        O1 --> P1
+        P1 --> Q1
     end
-
-    style B fill:#f9f,stroke:#333,stroke-width:2px
-    style D fill:#00ff00,stroke:#333,stroke-width:4px
-    style J fill:#00ff00,stroke:#333,stroke-width:4px
+    
+    J1 -.->|Loads| M1
+    
+    style B1 fill:#f9f,stroke:#333,stroke-width:2px
+    style C1 fill:#f9f,stroke:#333,stroke-width:2px
+    style E1 fill:#f9f,stroke:#333,stroke-width:2px
+    style F1 fill:#f9f,stroke:#333,stroke-width:2px
+    style H1 fill:#00ff00,stroke:#333,stroke-width:4px
+    style L1 fill:#00ff00,stroke:#333,stroke-width:4px
+    style P1 fill:#00ff00,stroke:#333,stroke-width:4px
 ```
 
 ### Characteristics
@@ -56,7 +85,7 @@ This advanced architecture offloads the OCR (Text Recognition) task to the GPU u
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}}}%%
 graph TB
-    subgraph Ingestion["Ingestion Phase (ingest2.py)"]
+    subgraph Ingestion["Ingestion Phase(ingest2.py)"]
         A2[PDF Documents]
         B2[Docling Converter<br/>CPU: Layout Analysis]
         C2[RapidOCR Engine<br/>GPU: Text Recognition ONNX]
